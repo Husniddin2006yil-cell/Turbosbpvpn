@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurboNet VPN SPB</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container { width: 90%; max-width: 400px; padding: 20px; }
+h1 { color: #ffdd00; margin-bottom: 15px; text-shadow: 2px 2px 10px #000; }
+button {
+    background: linear-gradient(45deg,#ff416c,#ff4b2b);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px 0;
+    box-shadow: 0 0 15px rgba(255,65,108,0.6);
+    transition: all 0.3s ease;
+}
+button:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,65,108,0.9); }
+p { color: #ccc; margin-top: 20px; font-size: 15px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🚀 TurboNet VPN</h1>
+<p>Выберите срок подписки и оплатите через СБП:</p>
+
+<button onclick="paySPB('75', 'VPN 1 месяц')">
+💳 1 месяц — 75 ₽ (через СБП)
+</button>
+
+<button onclick="paySPB('200', 'VPN 3 месяца')">
+💳 3 месяца — 200 ₽ (через СБП)
+</button>
+
+<button onclick="paySPB('350', 'VPN 6 месяцев')">
+💳 6 месяцев — 350 ₽ (через СБП)
+</button>
+
+<p>💰 После оплаты вы получите персональный ключ доступа 🔑🚀</p>
+</div>
+
+<script>
+function paySPB(amount, comment){
+    const url = "https://www.sberbank.ru/ru/choise_bank?requisiteNumber=79990402614&bankCode=100000000111";
+    window.open(url, '_blank');
+
+    Telegram.WebApp.showAlert(
+      `Вы выбрали ${comment} на сумму ${amount} ₽.\nОткроется Сбербанк для оплаты.`
+    );
+}
+</script>
+
+</body>
+</html>
